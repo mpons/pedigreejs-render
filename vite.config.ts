@@ -5,7 +5,16 @@ import dts from 'vite-plugin-dts'
 export default defineConfig(() => {
     return {
         plugins: [
-            dts({ rollupTypes: true, insertTypesEntry: true, tsconfigPath: './tsconfig.app.json' }),
+            dts({
+                insertTypesEntry: true,
+                tsconfigPath: './tsconfig.app.json',
+                beforeWriteFile(filePath, content) {
+                    return {
+                        filePath,
+                        content: content.replace(/(from\s+['"]\.[^'"]+?)\.ts(['"])/g, '$1.js$2'),
+                    }
+                },
+            }),
         ],
         resolve: {
             alias: {

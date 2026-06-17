@@ -19,6 +19,7 @@
 		"dev": "vite build --watch",
 		"demo": "vite --config demo/vite.config.ts",
 		"build": "vite build",
+		"prepare": "vite build",
 		"typecheck": "tsc --noEmit",
 		"test": "vitest run",
 		"test:watch": "vitest"
@@ -30,6 +31,9 @@
 	"homepage": "https://github.com/mpons/pedigreejs-render#readme",
 	"bugs": "https://github.com/mpons/pedigreejs-render/issues",
 	"license": "GPL-3.0",
+	"engines": {
+		"node": "^20.19.0 || >=22.12.0"
+	},
 	"peerDependencies": {
 		"d3": "^7.9.0"
 	},

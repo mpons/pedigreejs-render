@@ -910,15 +910,17 @@ export function rebuild(opts: Options) {
     }
 }
 
-document.addEventListener('rebuild', (event: Event) => {
-    const customEvent = event as CustomEvent<Options>;
-    rebuild(customEvent.detail);
-    //event.stopPropagation();
+if (typeof document !== 'undefined') {
+    document.addEventListener('rebuild', (event: Event) => {
+        const customEvent = event as CustomEvent<Options>;
+        rebuild(customEvent.detail);
+        //event.stopPropagation();
 
-});
+    });
 
-document.addEventListener('build', (event: Event) => {
-    const customEvent = event as CustomEvent<Options>;
-    build(customEvent.detail);
-    //event.stopPropagation();
-});
+    document.addEventListener('build', (event: Event) => {
+        const customEvent = event as CustomEvent<Options>;
+        build(customEvent.detail);
+        //event.stopPropagation();
+    });
+}
